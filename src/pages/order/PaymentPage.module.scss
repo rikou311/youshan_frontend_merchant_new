@@ -1,0 +1,67 @@
+.page {
+  padding: 1.2rem 0.4267rem 0.6rem;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8533rem;
+
+  img {
+    width: 1.4933rem;
+    margin-right: 1.28rem;
+    cursor: pointer;
+  }
+
+  p {
+    font-size: 1.0667rem;
+  }
+}
+
+.body {
+  text-align: center;
+  padding-top: 1rem;
+
+  img {
+    width: 40vh;
+    height: 40vh;
+    object-fit: contain;
+  }
+}
+
+.selectWrap {
+  text-align: left;
+  margin: 1rem 0;
+}
+
+.selectLabel {
+  font-size: 0.7467rem;
+  color: #666;
+  margin-bottom: 0.3rem;
+}
+
+.select {
+  width: 100%;
+}
+
+.input {
+  margin-top: 1rem;
+}
+
+.amount {
+  font-size: 12px;
+  margin: 1rem 0;
+  text-align: left;
+}
+
+.payBtn {
+  margin-top: 3vh;
+  background: #ff650b;
+}
+
+.laterBtn {
+  margin-top: 3vh;
+  color: #000;
+}

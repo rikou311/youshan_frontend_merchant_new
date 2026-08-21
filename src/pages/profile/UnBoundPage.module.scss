@@ -1,0 +1,41 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.7067rem 0.8533rem;
+  box-sizing: border-box;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.28rem;
+
+  img {
+    width: 1.4933rem;
+    margin-right: 1.28rem;
+    cursor: pointer;
+  }
+
+  p {
+    font-size: 1.0667rem;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+
+.wechatBtn {
+  width: 200px;
+  background-color: #07c160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

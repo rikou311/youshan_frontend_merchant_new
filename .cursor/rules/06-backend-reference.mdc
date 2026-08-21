@@ -1,0 +1,903 @@
+---
+description: Spring Boot 后端源码参考规则。当前端旧项目无法确认 API、参数、数据结构或业务逻辑时，必须继续检查后端源码，不得猜测。
+alwaysApply: true
+---
+
+# Spring Boot 后端源码参考规则
+
+## 1. 规则目的
+
+当前 React 项目是旧系统前端的重写项目。
+
+当前端旧项目中无法完整确认以下内容时：
+
+- API 地址
+- HTTP Method
+- 请求参数
+- Request Body
+- Query 参数
+- PathVariable
+- Header
+- 返回数据结构
+- 字段类型
+- 状态值含义
+- 枚举含义
+- 权限逻辑
+- 登录逻辑
+- Token 处理
+- 分页结构
+- 上传逻辑
+- 下载逻辑
+- 业务校验
+- 数据库字段
+
+必须继续查看 Spring Boot 后端源码。
+
+禁止直接猜测。
+
+
+# 2. 后端项目路径
+
+Spring Boot 后端项目路径：
+
+TODO: 在这里填写真实后端项目路径
+
+
+
+D:\program\youshan_backend_merchant
+D:\program\youshan_backend_admin
+
+后端项目是 API 和服务端业务逻辑的重要 Source of Truth。
+
+
+# 3. 信息来源优先级
+
+开发已有业务时，按以下优先级确认信息：
+
+1. 用户当前明确提出的新需求
+2. 旧前端项目实际调用方式
+3. Spring Boot Controller
+4. Request DTO / VO / Form
+5. Response DTO / VO
+6. Service / ServiceImpl
+7. Entity / Model / Domain
+8. Mapper / Repository
+9. Mapper XML
+10. 数据库相关定义
+
+不要根据命名习惯自行推断。
+
+
+# 4. 前端找不到 API 时
+
+如果旧前端中没有找到某个 API：
+
+不要直接报告 API 不存在。
+
+应该继续到后端搜索：
+
+- @RestController
+- @Controller
+- @RequestMapping
+- @GetMapping
+- @PostMapping
+- @PutMapping
+- @DeleteMapping
+- 对应业务关键词
+
+例如需要确认商品接口时，可以搜索：
+
+Goods
+Product
+商品
+goods
+product
+
+以项目实际命名为准。
+
+
+# 5. Controller 是 API 定义的重要依据
+
+确认 API 时必须检查 Controller。
+
+重点确认：
+
+- class 上的 @RequestMapping
+- method 上的 @GetMapping
+- @PostMapping
+- @PutMapping
+- @DeleteMapping
+- @PatchMapping
+- @RequestParam
+- @RequestBody
+- @PathVariable
+- @RequestHeader
+- MultipartFile
+- HttpServletRequest
+- HttpServletResponse
+
+
+# 6. API 地址必须拼接完整
+
+例如后端：
+
+@RequestMapping("/goods")
+
+和：
+
+@GetMapping("/list")
+
+最终接口可能是：
+
+/goods/list
+
+不能只看 method mapping。
+
+同时需要检查：
+
+- Spring context-path
+- servlet-path
+- gateway prefix
+- API prefix
+- nginx 代理配置
+
+如果项目中存在这些配置，应一起确认。
+
+
+# 7. HTTP Method 不得猜测
+
+例如后端是：
+
+@PostMapping("/list")
+
+即使功能看起来像查询列表，也必须使用 POST。
+
+不要因为 REST 习惯擅自改成 GET。
+
+旧后端接口优先保持兼容。
+
+
+# 8. Request 参数确认
+
+必须确认参数来自哪里。
+
+例如：
+
+@RequestParam String id
+
+前端应该按照 query/form 参数方式传递。
+
+例如：
+
+@RequestBody GoodsQuery query
+
+前端应该发送 JSON body。
+
+例如：
+
+@PathVariable Long id
+
+前端必须把 id 放在 URL 中。
+
+不要混淆：
+
+- params
+- data
+- path
+- headers
+
+
+# 9. DTO / VO / Form
+
+如果 Controller 参数是：
+
+GoodsQuery
+OrderForm
+UserDTO
+LoginRequest
+
+必须继续打开对应类。
+
+确认：
+
+- 字段名称
+- Java 类型
+- 是否必填
+- 默认值
+- Validation 注解
+- 字段说明
+
+重点查看：
+
+@NotNull
+@NotBlank
+@NotEmpty
+@Size
+@Min
+@Max
+@Pattern
+@Valid
+
+
+# 10. Java 类型映射到 TypeScript
+
+应根据真实 Java 类型建立 TypeScript 类型。
+
+常见映射：
+
+Java:
+
+String
+
+TypeScript:
+
+string
+
+
+Java:
+
+Integer
+Long
+BigDecimal
+Double
+Float
+
+TypeScript:
+
+number
+
+但是金额、超大 Long ID 等场景需要特别注意。
+
+
+Java:
+
+Boolean
+
+TypeScript:
+
+boolean
+
+
+Java:
+
+List<T>
+
+TypeScript:
+
+T[]
+
+
+Java:
+
+Map<String, Object>
+
+TypeScript:
+
+Record<string, unknown>
+
+具体类型可以进一步明确时，不要直接使用 unknown。
+
+
+# 11. Long ID 特别注意
+
+Java Long 可能超过 JavaScript 安全整数范围。
+
+如果后端通过 JSON 返回 Long：
+
+必须检查项目当前序列化方式。
+
+例如可能：
+
+- 直接返回 number
+- 转换成 string
+- 使用 Jackson Long to String 配置
+
+不要擅自决定。
+
+必须根据真实接口或后端配置确认。
+
+
+# 12. BigDecimal 特别注意
+
+金额字段如果后端使用 BigDecimal：
+
+不要简单认为所有字段都可以随意使用浮点数运算。
+
+需要确认：
+
+- 后端返回 number 还是 string
+- 金额单位
+- 小数位数
+- 前端是否只展示
+- 前端是否参与计算
+
+涉及金额计算时避免不必要的浮点精度问题。
+
+
+# 13. Response 类型确认
+
+不要只看 Entity 推断接口返回值。
+
+优先检查：
+
+- Controller 返回类型
+- VO
+- DTO
+- Result<T>
+- ApiResponse<T>
+- Page<T>
+- 自定义分页对象
+
+例如：
+
+Result<Page<GoodsVO>>
+
+应该继续确认：
+
+Result 的结构
+
+以及：
+
+Page 的结构。
+
+
+# 14. 不要假设统一 Response
+
+禁止默认认为所有接口都是：
+
+{
+  code: 200,
+  message: "success",
+  data: {}
+}
+
+必须查看真实后端封装。
+
+例如项目可能使用：
+
+{
+  status: 0,
+  msg: "",
+  result: {}
+}
+
+或者：
+
+{
+  success: true,
+  data: {}
+}
+
+必须以真实代码为准。
+
+
+# 15. 分页规则
+
+分页接口必须检查真实实现。
+
+需要确认：
+
+- page
+- pageNum
+- pageNo
+- current
+- pageSize
+- size
+- limit
+
+以及响应中的：
+
+- total
+- records
+- list
+- rows
+- pages
+- current
+
+不得自行统一命名。
+
+
+# 16. Entity 不是 API Contract
+
+Entity 只能作为数据库结构参考。
+
+不要直接把 Entity 当成前端 API 类型。
+
+Controller 可能返回：
+
+- VO
+- DTO
+- Map
+- 自定义对象
+
+所以必须优先看 Controller 实际返回值。
+
+
+# 17. Service 负责业务规则参考
+
+当 Controller 不能解释完整业务行为时：
+
+继续检查：
+
+Service
+ServiceImpl
+
+重点确认：
+
+- 状态判断
+- 参数加工
+- 数据过滤
+- 权限判断
+- 创建逻辑
+- 修改逻辑
+- 删除逻辑
+- 审核逻辑
+- 库存逻辑
+- 金额计算
+- 事务流程
+
+
+# 18. Mapper / Repository
+
+如果需要确认：
+
+- 查询条件
+- 数据库字段
+- 排序
+- join
+- 状态过滤
+- 软删除
+- 默认条件
+
+继续查看：
+
+Mapper
+Repository
+Mapper XML
+
+
+# 19. MyBatis XML
+
+如果项目使用 MyBatis / MyBatis Plus：
+
+必要时检查：
+
+resources/mapper/
+*.xml
+
+重点查看：
+
+- select
+- insert
+- update
+- delete
+- resultMap
+- where 条件
+- if 条件
+- choose
+- order by
+- join
+
+特别注意动态 SQL。
+
+
+# 20. 状态值含义
+
+看到类似：
+
+status == 1
+type == 2
+flag == 0
+
+不要猜含义。
+
+继续搜索：
+
+- Enum
+- Constants
+- static final
+- 字段注释
+- Service 判断
+- Mapper SQL
+
+确认真实含义后再写前端。
+
+
+# 21. Enum
+
+后端存在 Enum 时：
+
+优先根据 Enum 建立前端常量。
+
+例如后端：
+
+WAIT_PAY(0)
+PAID(1)
+CANCELLED(2)
+
+前端可以建立对应定义。
+
+但值和含义必须完全一致。
+
+
+# 22. 删除逻辑
+
+不要看到：
+
+DELETE
+
+就认为数据库一定物理删除。
+
+需要检查后端是否使用：
+
+- deleted
+- isDeleted
+- delFlag
+- status
+- @TableLogic
+
+如果是逻辑删除：
+
+前端仍然按照后端接口调用，不自行实现。
+
+
+# 23. 权限逻辑
+
+需要检查：
+
+- Spring Security
+- Shiro
+- Sa-Token
+- 自定义权限
+- @PreAuthorize
+- @RequiresPermissions
+- @SaCheckPermission
+- 自定义 Annotation
+
+如果接口存在权限要求：
+
+新前端需要保持对应页面/按钮权限逻辑。
+
+
+# 24. 登录和 Token
+
+开发认证功能时需要同时确认：
+
+旧前端：
+
+- Token 如何保存
+- Header 如何发送
+
+后端：
+
+- 登录接口
+- Token 返回字段
+- Token Header
+- Bearer 前缀
+- Token 解析
+- 过期逻辑
+- Refresh Token
+
+不得自行设计新的认证机制。
+
+
+# 25. Header
+
+如果后端代码读取：
+
+@RequestHeader
+
+或者：
+
+request.getHeader(...)
+
+必须确认真实 Header 名称。
+
+例如：
+
+Authorization
+token
+accessToken
+X-Token
+
+不得自行修改。
+
+
+# 26. 文件上传
+
+遇到上传接口：
+
+检查 Controller 是否使用：
+
+MultipartFile
+
+并确认：
+
+- 参数名
+- 是否多文件
+- Content-Type
+- 是否还有其他参数
+
+例如：
+
+@RequestParam("file") MultipartFile file
+
+前端 FormData 字段必须叫：
+
+file
+
+不能随意改成 uploadFile。
+
+
+# 27. 文件下载
+
+下载接口需要确认：
+
+- GET / POST
+- 参数传递方式
+- Content-Type
+- Content-Disposition
+- 是否返回 blob
+- 是否直接写 HttpServletResponse
+
+前端应根据真实实现处理。
+
+
+# 28. 日期时间
+
+检查 Java 类型：
+
+Date
+LocalDate
+LocalDateTime
+Timestamp
+
+以及 Jackson 配置：
+
+@JsonFormat
+@DateTimeFormat
+
+不要自己决定时间格式。
+
+
+# 29. 字段命名
+
+不得擅自把后端字段：
+
+goodsid
+
+改成：
+
+goodsId
+
+如果 API 实际返回的是 goodsid。
+
+除非新项目建立明确的数据转换层。
+
+如果建立转换层：
+
+必须保证 API Contract 本身不发生变化。
+
+
+# 30. Null 处理
+
+Java 后端可能返回：
+
+null
+
+TypeScript 类型应根据真实情况允许：
+
+null
+
+例如：
+
+string | null
+
+不要因为理想化类型而忽略真实数据。
+
+
+# 31. Boolean 特殊值
+
+部分旧系统可能使用：
+
+0 / 1
+"0" / "1"
+Y / N
+yes / no
+
+表示 Boolean。
+
+必须检查真实后端类型和旧前端逻辑。
+
+不要自行转换含义。
+
+
+# 32. 数据库字段仅作为最后参考
+
+如果：
+
+Controller
+DTO
+Service
+
+都无法确认某个字段含义：
+
+才继续看数据库相关代码。
+
+数据库字段不能直接决定前端 contract。
+
+
+# 33. 前后端代码发生冲突时
+
+如果旧前端与当前 Spring Boot 后端代码不一致：
+
+优先确认：
+
+1. 当前后端 Controller 是否仍在使用
+2. 旧前端调用的是哪个接口
+3. 是否存在旧接口和新接口
+4. 是否有兼容接口
+5. 是否存在废弃代码
+
+不要直接选择其中一个。
+
+
+# 34. 不要修改后端
+
+当前任务默认是重写 React 前端。
+
+除非用户明确要求：
+
+不要修改 Spring Boot 后端。
+
+包括：
+
+- Controller
+- Service
+- Mapper
+- Entity
+- 数据库
+
+如果发现后端问题：
+
+可以说明。
+
+但不要擅自修改。
+
+
+# 35. 找不到后端实现时
+
+如果：
+
+- 旧前端找不到 API
+- Spring Boot 也找不到对应接口
+
+必须明确说明。
+
+不要生成虚假的实现。
+
+应说明：
+
+“旧前端和当前 Spring Boot 后端源码中均未找到该接口，无法可靠确认 API Contract。”
+
+
+# 36. 实现功能时的搜索顺序
+
+当需要实现旧功能时：
+
+Step 1
+
+搜索旧前端页面。
+
+Step 2
+
+搜索旧前端 API 调用。
+
+Step 3
+
+确认真实接口 URL 和 Method。
+
+Step 4
+
+搜索 Spring Boot Controller。
+
+Step 5
+
+打开 Request DTO / Form。
+
+Step 6
+
+打开 Response DTO / VO。
+
+Step 7
+
+必要时查看 Service。
+
+Step 8
+
+必要时查看 Mapper / XML。
+
+Step 9
+
+确认业务规则。
+
+Step 10
+
+在新 React 项目中实现。
+
+
+# 37. 不要只停留在 Controller
+
+如果 Controller 只是：
+
+return service.getList(query);
+
+而业务逻辑明显在 Service 中：
+
+必须继续查看 Service。
+
+不能只根据 Controller 名字猜测业务。
+
+
+# 38. 完成开发后的检查
+
+完成 React 功能后需要确认：
+
+- API URL 与后端一致
+- HTTP Method 一致
+- Request 参数一致
+- Body 结构一致
+- Header 一致
+- Response 类型一致
+- 分页结构一致
+- 字段名称一致
+- 日期格式一致
+- 状态值一致
+- 权限逻辑一致
+- Token 逻辑一致
+- 文件上传字段一致
+
+不得只检查页面是否能编译。
+
+
+# 39. 业务一致性优先
+
+现代化前端代码不代表可以修改后端 contract。
+
+可以优化：
+
+- React 组件结构
+- Hooks
+- Zustand
+- TypeScript
+- UI
+- API 封装
+
+但必须兼容现有 Spring Boot 后端。
+
+
+# 40. 最重要规则
+
+永远遵守：
+
+> 能从源码确认的内容，不要猜。
+
+> 前端旧项目确认“以前怎么调用”。
+
+> Spring Boot 后端确认“接口实际上怎么工作”。
+
+> 新 React 项目负责用更好的方式实现，而不是重新发明业务。
+
+如果旧前端和后端都能提供答案：
+
+优先使用真实源码。
+
+禁止编造：
+
+- API
+- 字段
+- 状态
+- DTO
+- Response
+- 权限
+- 业务规则

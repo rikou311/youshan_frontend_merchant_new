@@ -1,0 +1,94 @@
+.login {
+  padding: 2.5rem 0.8533rem;
+
+  :global(.ant-input-affix-wrapper) {
+    background-color: #f6e8eb;
+    padding: 0.7333rem 0.8533rem;
+    border-radius: 0.8533rem;
+    color: #ff5723;
+    border-color: #381319;
+  }
+
+  :global(.ant-input) {
+    background-color: #f6e8eb;
+    color: #000000;
+  }
+
+  :global(.ant-btn-primary) {
+    background-color: #ff5723;
+    color: #000;
+    border-radius: 0.8533rem;
+    font-size: 0.8533rem;
+    font-weight: 500;
+  }
+
+  :global(.ant-form-item) {
+    margin-bottom: 1.28rem;
+  }
+
+  a {
+    color: #ff5723;
+  }
+}
+
+.loginLogo {
+  text-align: center;
+
+  img {
+    width: 14rem;
+  }
+}
+
+.welcome p {
+  text-align: center;
+  margin-bottom: 1.8533rem;
+  font-size: 1.2rem;
+}
+
+.loginFormButton {
+  padding: 0.2667rem 5.6rem;
+  height: 2.24rem;
+}
+
+.codeBox {
+  display: flex;
+  justify-content: space-between;
+}
+
+.loginMethods {
+  width: 100%;
+  text-align: center;
+}
+
+.thirdPartyTitle {
+  margin-bottom: 8px;
+}
+
+.wechatLoginBtn {
+  background-color: #07c160;
+  color: white;
+  margin-top: 10px;
+}
+
+.wechatQrcodeContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.msgWrap {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.msgInner {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}

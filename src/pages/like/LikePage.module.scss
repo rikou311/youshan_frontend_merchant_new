@@ -1,0 +1,129 @@
+.like {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 1.2rem 0.4533rem 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.header {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8533rem;
+  background: var(--main-bkcolor-head);
+  padding: 0;
+  padding-inline: 0;
+  height: auto;
+  line-height: normal;
+
+  img {
+    width: 1.4933rem;
+    margin-right: 1.28rem;
+    cursor: pointer;
+  }
+
+  :global(.ant-typography) {
+    color: aliceblue;
+    font-size: 1.0667rem;
+    margin: 0;
+    line-height: 1.3;
+  }
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 4.5rem;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.itemBox {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  background: rgb(255, 255, 255);
+  backdrop-filter: blur(2px);
+  padding: 0.4267rem;
+  margin-bottom: 0.4267rem;
+  border-radius: 0.4267rem;
+}
+
+.shopImg {
+  margin-right: 0.8533rem;
+
+  img {
+    width: 5.3333rem;
+    height: 5.3333rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+}
+
+.shopDes {
+  width: 65%;
+  color: rgb(0, 0, 0);
+
+  > p:nth-child(3) {
+    color: #ff650b;
+    font-weight: 500;
+    font-size: 1.0667rem;
+  }
+}
+
+.shopNameRemove {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8533rem;
+  margin-bottom: 0.4267rem;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  word-break: break-word;
+}
+
+.removeBtn {
+  flex-shrink: 0;
+  border-radius: 0.9067rem;
+  border: 1px solid #d5d5d5;
+  text-align: center;
+  padding: 0.1133rem 0.5rem;
+  line-height: 1.0667rem;
+  white-space: nowrap;
+  cursor: pointer;
+
+  p {
+    font-size: 0.7467rem;
+    margin: 0;
+  }
+}
+
+.shopCount {
+  position: absolute;
+  right: 0.65333rem;
+  bottom: 0.5rem;
+}
+
+.orderAgain {
+  background: #fcaf52;
+  border-radius: 4px;
+  padding: 0.2rem 0.3rem;
+  font-size: 15px;
+  text-align: center;
+  cursor: pointer;
+}

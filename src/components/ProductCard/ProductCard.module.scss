@@ -1,0 +1,86 @@
+.shopListBox {
+  position: relative;
+}
+
+.shopList {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  background: rgb(255, 255, 255);
+  backdrop-filter: blur(2px);
+  padding: 0.4267rem;
+  margin-bottom: 0.4267rem;
+  border-radius: 0.4267rem;
+}
+
+.shopImg {
+  margin-right: 0.8533rem;
+  display: flex;
+
+  img {
+    width: 5.3333rem;
+    height: 5.3333rem;
+    overflow: hidden;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+}
+
+.shopDes {
+  width: 46%;
+  color: rgb(0, 0, 0);
+
+  p {
+    &:nth-child(1) {
+      font-size: 0.8533rem;
+      margin-bottom: 0.4267rem;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      word-break: break-word;
+    }
+
+    &:nth-child(2) {
+      color: #a79898;
+      font-size: 0.7467rem;
+      margin-bottom: 0.8533rem;
+    }
+
+    &:nth-child(3) {
+      color: #ff650b;
+      font-weight: 500;
+      font-size: 1.0667rem;
+    }
+  }
+}
+
+.shopCount {
+  position: absolute;
+  right: 0.65333rem;
+  bottom: 0.5rem;
+}
+
+.shopLike {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.1rem;
+  cursor: pointer;
+
+  img {
+    width: 2.24rem;
+    height: 2.24rem;
+  }
+}
+
+.newTag {
+  display: inline-block;
+  margin-left: 0.2667rem;
+  padding: 0.1333rem 0.4rem;
+  font-size: 0.64rem;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4757 0%, #ff6348 50%, #ff7675 100%);
+  border-radius: 0.2667rem;
+}

@@ -1,0 +1,54 @@
+.profile {
+  margin: 1.7067rem 0.8533rem 4.5rem;
+}
+
+.profileHeader {
+  display: flex;
+  align-items: center;
+  margin: 1.28rem 0;
+
+  img {
+    width: 1.7067rem;
+    height: 1.7067rem;
+    margin-right: 0.4267rem;
+  }
+
+  p {
+    font-size: 1.0667rem;
+  }
+}
+
+.profileList {
+  margin-top: 1.2rem;
+  border-top: 1px solid #5b5b5b;
+  padding-top: 0.8533rem;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+
+    > div {
+      display: flex;
+      align-items: center;
+      margin: 0.8533rem 0;
+
+      img {
+        width: 1.28rem;
+        height: 1.28rem;
+        margin-right: 0.6533rem;
+        background-color: #433730;
+      }
+
+      p {
+        font-size: 0.7467rem;
+      }
+    }
+
+    > img {
+      width: 0.7467rem;
+      height: 0.7467rem;
+    }
+  }
+}

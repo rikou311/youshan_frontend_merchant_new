@@ -1,0 +1,254 @@
+---
+description: Ant Design UI 和页面交互规范
+alwaysApply: true
+---
+
+# Ant Design UI 规范
+
+当前项目 UI 默认使用 Ant Design。
+
+优先使用 Ant Design 已有组件。
+
+不要重复造轮子。
+
+
+# 常用组件
+
+列表：
+
+Table
+
+表单：
+
+Form
+Input
+InputNumber
+Select
+DatePicker
+Checkbox
+Radio
+Switch
+
+反馈：
+
+message
+notification
+Modal
+
+操作：
+
+Button
+Dropdown
+Popconfirm
+
+状态：
+
+Tag
+Badge
+
+布局：
+
+Card
+Space
+Flex
+Row
+Col
+
+
+# 页面布局
+
+后台管理页面尽量保持统一：
+
+页面标题
+↓
+查询区域
+↓
+操作区域
+↓
+数据区域
+↓
+分页
+
+
+# 查询区域
+
+查询条件较多时使用：
+
+Form
+
+避免大量 div 手写。
+
+
+# Table
+
+列表页面必须考虑：
+
+- loading
+- rowKey
+- pagination
+- empty
+- sorting
+- fixed column
+- scroll
+- 操作列
+
+
+# rowKey
+
+必须使用稳定且唯一的字段。
+
+优先：
+
+id
+
+不要随意使用数组 index。
+
+
+# Form
+
+使用 Ant Design Form 管理：
+
+- 初始值
+- 校验
+- submit
+- reset
+- error
+
+
+# 新增和编辑
+
+如果新增、编辑业务高度相似：
+
+优先复用同一个 Form Component。
+
+
+# Modal
+
+Modal 中的表单关闭后需要正确：
+
+- resetFields
+- 清理临时状态
+- 清理 loading
+
+避免下次打开残留上次数据。
+
+
+# 删除
+
+删除操作优先使用：
+
+Popconfirm
+
+或 Modal.confirm。
+
+危险操作必须有确认。
+
+
+# Loading
+
+调用 API 时必须有明确 loading 状态。
+
+例如：
+
+Button loading
+
+Table loading
+
+Spin
+
+
+# 防止重复点击
+
+提交按钮在 API 请求中：
+
+loading = true
+
+请求结束：
+
+loading = false
+
+
+# Message
+
+操作成功：
+
+message.success
+
+操作失败：
+
+优先使用项目统一错误处理。
+
+不要每个 API 随意写不同提示。
+
+
+# 颜色和样式
+
+优先使用：
+
+Ant Design Token
+CSS Module
+SCSS
+
+避免大量：
+
+style={{ ... }}
+
+除非只是非常简单的一次性样式。
+
+
+# UI 优化
+
+可以优化旧系统 UI：
+
+- 间距
+- 对齐
+- Loading
+- Empty
+- 操作按钮
+- 表单布局
+- Responsive
+
+但是不得改变核心业务流程。
+
+
+# Button
+
+主要操作使用：
+
+type="primary"
+
+危险操作：
+
+danger
+
+不要一个页面出现大量 primary button。
+
+
+# 权限按钮
+
+如果旧系统根据权限控制按钮显示：
+
+新系统必须保留。
+
+例如：
+
+新增
+编辑
+删除
+审核
+退款
+导出
+
+不能因为重写页面而忽略权限。
+
+
+# 响应式
+
+后台系统优先保证桌面端。
+
+同时避免：
+
+- 固定超小宽度
+- 内容溢出
+- Table 无 scroll
+- 表单严重挤压

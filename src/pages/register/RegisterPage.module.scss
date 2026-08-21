@@ -1,0 +1,22 @@
+.register {
+  padding: 1.7067rem 0.8533rem;
+
+  a {
+    color: #ff5723;
+  }
+
+  :global(.ant-btn-primary) {
+    background-color: #ff5723;
+    color: #000;
+    border-radius: 0.8533rem;
+  }
+
+  :global(.ant-form-item) {
+    margin-bottom: 1.7067rem;
+  }
+}
+
+.loginLogo img {
+  width: 1.7067rem;
+  height: 1.7067rem;
+}

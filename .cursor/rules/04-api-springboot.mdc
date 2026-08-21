@@ -1,0 +1,234 @@
+---
+description: Spring Boot API 对接规则
+alwaysApply: true
+---
+
+# Spring Boot API 对接规则
+
+当前 React 项目继续使用现有 Spring Boot 后端。
+
+原则：
+
+不得因为前端重写而擅自改变后端接口。
+
+
+# API 来源
+
+API 优先从旧项目：
+
+D:\program\youshan_frontend_merchant
+
+查找。
+
+必须确认：
+
+- URL
+- HTTP method
+- params
+- body
+- headers
+- response
+- status code
+- error handling
+
+
+# 禁止猜 API
+
+禁止类似：
+
+axios.get("/api/products")
+
+除非旧项目已经确认真实接口就是该地址。
+
+
+# API 统一封装
+
+页面组件不要直接散落 axios 请求。
+
+推荐：
+
+src/api/
+  request.ts
+  authApi.ts
+  productApi.ts
+  orderApi.ts
+  customerApi.ts
+
+
+# request
+
+Axios 通用能力统一放在 request.ts。
+
+例如：
+
+- baseURL
+- timeout
+- request interceptor
+- response interceptor
+- Token
+- error handling
+
+
+# API 文件
+
+例如：
+
+export const getProductList = (params: ProductQuery) => {
+  return request({
+    url: REAL_API_FROM_OLD_PROJECT,
+    method: "GET",
+    params,
+  });
+};
+
+URL 必须来自真实旧项目。
+
+
+# Token
+
+登录 Token 必须严格参考旧项目。
+
+不得擅自修改：
+
+- Token key
+- Token 保存位置
+- Authorization Header
+- Header 名称
+- Bearer 格式
+- Refresh Token 逻辑
+
+
+# 登录
+
+开发登录功能时必须先检查旧项目：
+
+- 登录 URL
+- 登录参数
+- 是否验证码
+- Token response
+- 用户信息
+- 权限
+- 登录后跳转
+
+
+# Response
+
+禁止假设所有接口都是：
+
+{
+  code: 200,
+  data: {},
+  message: ""
+}
+
+必须根据旧项目真实 response 处理。
+
+
+# HTTP 状态和业务状态
+
+区分：
+
+- HTTP status
+- 后端业务 code
+
+不要混用。
+
+
+# 错误处理
+
+统一处理常见错误：
+
+- 网络异常
+- timeout
+- 401
+- 403
+- 404
+- 500
+- Spring Boot 业务异常
+
+如果旧项目有特殊错误处理：
+
+保持业务一致。
+
+
+# 请求状态
+
+所有 API 交互需要考虑：
+
+- loading
+- success
+- error
+
+禁止空 catch：
+
+try {
+} catch (e) {
+}
+
+
+# 防止重复提交
+
+对于：
+
+- 创建订单
+- 保存
+- 支付
+- 删除
+- 审核
+- 确认
+
+等操作必须防止连续重复提交。
+
+
+# 日期
+
+Spring Boot 日期字段必须确认实际格式。
+
+不要擅自从：
+
+YYYY-MM-DD
+
+改为：
+
+ISO 8601
+
+或反过来。
+
+
+# 金额
+
+涉及金额时：
+
+不得自行改变单位。
+
+必须确认后端返回的是：
+
+- 元
+- 分
+- 円
+- 税前
+- 税后
+
+
+# Boolean
+
+特别注意 Java 后端可能使用：
+
+0 / 1
+true / false
+Y / N
+
+不要擅自转换业务含义。
+
+
+# 枚举
+
+例如：
+
+status = 1
+
+禁止直接根据数字猜：
+
+1 = 已完成
+
+必须从旧项目或后端代码确认。

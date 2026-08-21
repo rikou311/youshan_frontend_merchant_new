@@ -1,0 +1,26 @@
+.searchBox {
+  display: flex;
+  align-items: center;
+  margin: 0 0.65333rem;
+  background: #efe8e8;
+  border-radius: 1.6rem;
+  padding: 0.4rem 1.1rem;
+
+  :global(.iconfont) {
+    color: #ff650b;
+    font-size: 1.1rem;
+    margin-right: 0.4267rem;
+  }
+
+  input {
+    border: none;
+    background: none;
+    font-size: 0.7467rem;
+    color: #888888;
+    flex: 1;
+
+    &::placeholder {
+      color: #b0b0b0;
+    }
+  }
+}

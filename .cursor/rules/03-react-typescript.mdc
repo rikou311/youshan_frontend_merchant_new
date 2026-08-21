@@ -1,0 +1,236 @@
+---
+description: React 和 TypeScript 开发规范
+alwaysApply: true
+---
+
+# React 开发规范
+
+默认使用：
+
+- React Functional Component
+- Hooks
+- TypeScript
+- ES6+
+- async / await
+
+禁止新写 Class Component。
+
+
+# Component
+
+组件使用函数式组件。
+
+推荐：
+
+const ProductList = () => {
+  return (
+    <div>
+    </div>
+  );
+};
+
+export default ProductList;
+
+
+# TypeScript
+
+禁止大量使用 any。
+
+优先：
+
+interface
+type
+enum
+
+根据实际场景定义明确类型。
+
+
+# API 类型
+
+API 数据结构必须根据真实接口定义。
+
+例如可以定义：
+
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+}
+
+但是不得在不知道实际字段时自行假设。
+
+
+# 目录结构
+
+优先按照以下结构：
+
+src/
+  api/
+  components/
+  hooks/
+  layouts/
+  pages/
+  router/
+  stores/
+  types/
+  utils/
+  constants/
+
+
+# Pages
+
+pages 负责：
+
+- 页面布局
+- 页面级状态
+- 页面数据加载
+- 组合子组件
+
+不要在页面中堆积大量重复业务代码。
+
+
+# Components
+
+components 用于：
+
+- 可复用 UI
+- 独立功能模块
+- 通用业务组件
+
+不要为了拆分而拆分。
+
+如果组件只使用一次且很简单，可以保留在页面中。
+
+
+# Hooks
+
+适合抽取为 Hooks 的逻辑：
+
+- 重复数据加载
+- 分页
+- 权限
+- 用户信息
+- 复杂状态
+- 表格逻辑
+- 上传逻辑
+
+例如：
+
+useAuth
+useUser
+usePagination
+useProducts
+useOrders
+
+
+# Zustand
+
+Zustand 只保存需要跨组件、跨页面共享的数据。
+
+例如：
+
+- 登录用户
+- Token
+- 权限
+- 全局配置
+- 购物车
+- 需要跨页面共享的业务状态
+
+页面内部状态不要无脑放入 Store。
+
+
+# useEffect
+
+避免：
+
+- 巨大的 useEffect
+- 多个逻辑混在同一个 useEffect
+- 不清晰的依赖关系
+
+复杂逻辑应拆分函数或 hook。
+
+
+# useMemo / useCallback
+
+不要为了所谓性能优化到处使用：
+
+useMemo
+useCallback
+
+只有在确实存在：
+
+- 大量计算
+- 引用稳定需求
+- memo 子组件
+- 明显重复计算
+
+时使用。
+
+
+# 文件命名
+
+组件：
+
+ProductList.tsx
+ProductForm.tsx
+OrderDetail.tsx
+
+Hooks：
+
+useProduct.ts
+useOrder.ts
+
+Store：
+
+userStore.ts
+orderStore.ts
+
+API：
+
+productApi.ts
+orderApi.ts
+
+Type：
+
+product.ts
+order.ts
+
+Utility：
+
+formatDate.ts
+formatPrice.ts
+
+
+# Import
+
+优先保持 import 清晰。
+
+如果项目已经配置路径 alias：
+
+优先：
+
+@/components
+@/api
+@/utils
+@/types
+
+不要出现大量：
+
+../../../../components
+
+
+# 重复代码
+
+发现重复的：
+
+- API 调用
+- 日期处理
+- 金额处理
+- 权限判断
+- 表格处理
+- 上传处理
+- 分页处理
+
+应考虑提取。
+
+但只有真实重复时才抽象。

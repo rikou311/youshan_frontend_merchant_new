@@ -1,0 +1,130 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 1.2rem 0.65333rem 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8533rem;
+
+  img {
+    width: 1.4933rem;
+    margin-right: 1.28rem;
+    cursor: pointer;
+  }
+
+  p {
+    font-size: 1.0667rem;
+  }
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 8rem;
+}
+
+.cartItem {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 0.4267rem;
+  margin-bottom: 0.4267rem;
+  border-radius: 0.4267rem;
+}
+
+.shopImg {
+  margin-right: 0.8533rem;
+
+  img {
+    width: 5.3333rem;
+    height: 5.3333rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+}
+
+.shopDes {
+  width: 65%;
+  color: #000;
+
+  > p:nth-child(3) {
+    color: #ff650b;
+    font-weight: 500;
+    font-size: 1.0667rem;
+  }
+}
+
+.shopNameRemove {
+  display: flex;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 0.8533rem;
+  margin-bottom: 0.4267rem;
+}
+
+.shopCount {
+  position: absolute;
+  right: 0.65333rem;
+  bottom: 0.5rem;
+}
+
+.totalBox {
+  display: flex;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 998;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7467rem;
+  padding: 0.5rem 0.8533rem;
+  bottom: 3.2rem;
+  width: calc(100% - 0.9rem);
+  max-width: 730px;
+  box-sizing: border-box;
+  background-color: rgba(53, 5, 9, 0.9);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  color: #fff;
+}
+
+.totalItem span:nth-child(2) {
+  color: #f2853c;
+  font-size: 1.0667rem;
+  margin-right: 4px;
+}
+
+.totalRight {
+  display: flex;
+  align-items: center;
+}
+
+.totalPrice {
+  padding-right: 0.4267rem;
+
+  span:nth-child(2) {
+    color: #f2853c;
+    font-size: 1.0667rem;
+  }
+}
+
+.totalBtn {
+  border: 1px solid #f2853c;
+  background-color: #f2853c;
+  border-radius: 2.4rem;
+  padding: 0.4267rem 1.7067rem;
+  font-size: 0.8533rem;
+  color: #fff;
+  cursor: pointer;
+}

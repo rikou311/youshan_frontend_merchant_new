@@ -1,0 +1,58 @@
+.footerBox {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 750px;
+  padding: 0.4267rem 0.5rem;
+  border-top-left-radius: 0.8533rem;
+  border-top-right-radius: 0.8533rem;
+  background: rgb(0, 0, 0);
+  backdrop-filter: blur(2px);
+
+  @media screen and (max-width: 750px) {
+    width: 97%;
+    left: 0;
+    transform: none;
+  }
+
+  div {
+    width: 20%;
+    background: unset;
+    box-shadow: unset;
+  }
+}
+
+.fontcolor {
+  text-decoration: unset;
+  color: #efefef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &.active,
+  &:global(.active) {
+    color: #edcb43;
+  }
+
+  p {
+    font-size: 0.5867rem;
+    margin-top: 0.2133rem;
+  }
+}
+
+.shopEntry {
+  position: relative;
+
+  span {
+    position: absolute;
+    top: -0.4rem;
+    right: 1rem;
+    font-size: 0.64rem;
+    color: white;
+  }
+}

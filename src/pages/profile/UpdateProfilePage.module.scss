@@ -1,0 +1,47 @@
+.page {
+  margin: 1.7067rem 0.8533rem 3.5rem;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  margin: 1.28rem 0;
+
+  img {
+    width: 1.7067rem;
+    height: 1.7067rem;
+    margin-right: 0.4267rem;
+    cursor: pointer;
+  }
+
+  p {
+    font-size: 1.0667rem;
+  }
+}
+
+.formWrap {
+  overflow-y: auto;
+  height: calc(100vh - 8rem);
+  padding: 10px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+
+  :global(.ant-btn-primary) {
+    background: #f1761c;
+    min-width: 10.6667rem;
+    border-radius: 0.8rem;
+    color: #000;
+  }
+
+  :global(.ant-btn-default) {
+    min-width: 5.6667rem;
+    border-radius: 0.8rem;
+    color: #000;
+    border-color: rgb(99, 99, 100);
+  }
+}

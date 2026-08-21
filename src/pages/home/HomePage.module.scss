@@ -1,0 +1,58 @@
+.home {
+  margin: 0.6rem 0.6533rem 4rem;
+}
+
+.tabsBox {
+  margin-top: 0.8533rem;
+
+  :global(.ant-tabs-nav) {
+    margin-bottom: 0.4267rem;
+  }
+
+  :global(.ant-tabs-tab) {
+    padding-bottom: 0;
+    font-size: 1rem;
+    color: #fff;
+  }
+
+  :global(.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn) {
+    color: #f0c04c;
+  }
+
+  :global(.ant-tabs-ink-bar) {
+    display: none;
+  }
+
+  :global(.ant-tabs-nav::before) {
+    border-bottom: none;
+  }
+}
+
+.tabLabel {
+  display: flex;
+  align-items: center;
+
+  img {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-right: 0.2rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+}
+
+.productList {
+  overflow-y: auto;
+  margin-top: 0.4267rem;
+  height: calc(100vh - 12rem);
+}
+
+.loading {
+  text-align: center;
+  padding: 1rem 0;
+  color: #fff;
+}
